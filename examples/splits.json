@@ -1,0 +1,7 @@
+{
+  "fold_0": {
+    "train": ["example-001", "example-002", "example-003", "example-006"],
+    "val": ["example-004"],
+    "test": ["example-005"]
+  }
+}

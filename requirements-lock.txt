@@ -1,0 +1,10 @@
+# Minimal CPU smoke environment tested during release preparation.
+# Use pyproject.toml for install metadata; pin exact versions after clean-env validation.
+torch
+pytorch-lightning
+numpy
+pandas
+scikit-learn
+pyyaml
+tqdm
+pytest

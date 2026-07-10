@@ -1,0 +1,4 @@
+model:
+  use_spotlight: true
+  use_pos_embedding: true
+  use_glove_init: true

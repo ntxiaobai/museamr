@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "museamr"
+version = "0.1.0"
+description = "MuseAMR mutation-only antimicrobial resistance models"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+dependencies = [
+  "torch>=2.1",
+  "pytorch-lightning>=2.1",
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "scikit-learn>=1.3",
+  "pyyaml>=6.0",
+  "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+pe = ["h5py>=3.10"]
+pe-precompute = ["h5py>=3.10", "esm>=3.0.0"]
+interpret = ["captum>=0.7", "matplotlib>=3.8"]
+dev = ["pytest>=8.0", "ruff>=0.5", "detect-secrets>=1.5"]
+tensorboard = ["tensorboard>=2.14"]
+logging = ["tensorboard>=2.14", "wandb>=0.17", "swanlab>=0.4"]
+distributed = ["deepspeed>=0.14"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

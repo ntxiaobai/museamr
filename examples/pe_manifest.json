@@ -1,0 +1,8 @@
+{
+  "protein_embedding_format_version": 1,
+  "model_name": "synthetic-example",
+  "embedding_dim": 32,
+  "dtype": "float32",
+  "slot_ids": ["embB", "fabG1", "gyrA", "katG", "pncA", "rpoB", "rrs"],
+  "missing_strategy": "zeros"
+}

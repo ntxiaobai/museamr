@@ -1,0 +1,5 @@
+{
+  "label_names": ["RIF", "INH", "EMB"],
+  "schema_version": "example-v1",
+  "description": "Synthetic MuseAMR example data; no real isolate information."
+}

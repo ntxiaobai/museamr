@@ -1,0 +1,62 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - run: python -m pip install -e ".[dev]"
+      - run: ruff check src/museamr tests
+      - run: pytest
+      - run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+
+          paths = [
+              Path("src/museamr"),
+              Path("scripts/train.py"),
+              Path("scripts/validate.py"),
+              Path("scripts/ablate.py"),
+              Path("scripts/transfer.py"),
+              Path("scripts/finetune.py"),
+              Path("scripts/explain_attention.py"),
+              Path("scripts/explain_ig.py"),
+              Path("scripts/explain_case.py"),
+              Path("scripts/precompute_pe.py"),
+              Path("scripts/migrate_checkpoint.py"),
+              Path("README.md"),
+          ]
+          banned_literals = [
+              "open-apis/" + "bot",
+              "Lark" + "Callback",
+              "webhook" + "_url",
+              "models_" + "wide",
+              "wide_" + "v3",
+          ]
+          banned_regexes = [re.compile(r"models_v[1-8]")]
+          failures = []
+          files = []
+          for path in paths:
+              if path.is_dir():
+                  files.extend(p for p in path.rglob("*.py"))
+              else:
+                  files.append(path)
+          for file in files:
+              text = file.read_text(encoding="utf-8")
+              for token in banned_literals:
+                  if token in text:
+                      failures.append(f"{file}: contains {token}")
+              for pattern in banned_regexes:
+                  if pattern.search(text):
+                      failures.append(f"{file}: matches {pattern.pattern}")
+          if failures:
+              raise SystemExit("\n".join(failures))
+          PY

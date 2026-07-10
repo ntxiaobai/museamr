@@ -1,0 +1,6 @@
+{"sample_id": "example-001", "mutation_feature": ["rpoB_S450L", "katG_S315T"], "labels": [1, 0, null]}
+{"sample_id": "example-002", "mutation_feature": ["embB_M306V", "pncA_c-11t"], "labels": [0, 1, 0]}
+{"sample_id": "example-003", "mutation_feature": ["gyrA_D94G"], "labels": [1, null, 1]}
+{"sample_id": "example-004", "mutation_feature": ["rrs_A1401G", "fabG1_c-15t"], "labels": [0, 0, 1]}
+{"sample_id": "example-005", "mutation_feature": ["rpoB_450_fsins"], "labels": [1, 1, 0]}
+{"sample_id": "example-006", "mutation_feature": [], "labels": [0, null, 0]}
